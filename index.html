@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#312e81">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Study Portal - Ropik Khan</title>
+  <style>
+    /* ==================== 1. RESET & MOBILE FULL-SCREEN TOKENS ==================== */
+    :root {
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --primary-soft: #eef2ff;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.45;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 16px Inputs block iOS/Android WebView auto-zoom */
+    input, select, textarea {
+      width: 100%;
+      font-size: 16px !important;
+      font-family: inherit;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: none;
+      outline: none;
+      transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* ==================== 2. STICKY TOP HEADER ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(67, 56, 202, 0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1e1b4b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      padding: 5px 8px 5px 10px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .profile-pill-info {
+      text-align: right;
+    }
+
+    .profile-pill-role {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .profile-pill-hint {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==================== 3. MAIN LAYOUT & CARDS ==================== */
+    .main-wrap {
+      width: 100%;
+      padding: 12px;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .toast-success { background: var(--success-soft); color: #166534; border-color: #86efac; }
+    .toast-warning { background: var(--warning-soft); color: #92400e; border-color: #fcd34d; }
+    .toast-error   { background: var(--danger-soft); color: #991b1b; border-color: #fca5a5; }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--primary-soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      margin-bottom: 16px;
+    }
+
+    .role-tab-btn {
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .role-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(67, 56, 202, 0.25);
+    }
+
+    .sub-toggle-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-toggle-btn {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .sub-toggle-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.25);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid #c7d2fe;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .info-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      font-size: 12px;
+      color: #1e1b4b;
+      margin-bottom: 14px;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tag-chip-green { background: var(--success-soft); color: #166534; }
+    .tag-chip-amber { background: var(--warning-soft); color: #92400e; }
+    .tag-chip-gray  { background: #f1f5f9; color: #475569; }
+
+    /* ==================== 4. DASHBOARD & OWNER ADMIN ==================== */
+    .notice-bar {
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .notice-tag {
+      background: #facc15;
+      color: #1e1b4b;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .notice-text {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0e7ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-num {
+      margin: 2px 0 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .owner-hero {
+      background: linear-gradient(135deg, #312e81, #4338ca, #2563eb);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.22);
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .owner-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-glass {
+      background: rgba(15, 23, 42, 0.35);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .req-row {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .file-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 12px;
+      border: 2px dashed #818cf8;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      cursor: pointer;
+    }
+
+    .selected-file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .pdf-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==================== 5. DEDICATED MESSAGES & FOLLOW HUB ==================== */
+    .msg-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .msg-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .msg-subtab-btn {
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .msg-subtab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .directory-row {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .directory-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .locked-msg-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .blurred-text {
+      filter: blur(4px);
+      user-select: none;
+      opacity: 0.65;
+      font-size: 12px;
+      color: #0f172a;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .btn-follow {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-requested {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-follow-back {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .chat-box {
+      height: 300px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .bubble-me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-other {
+      align-self: flex-start;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble-meta {
+      display: block;
+      font-size: 10px;
+      opacity: 0.8;
+      margin-top: 3px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ==================== 6. LIVE QUIZ ENGINE ==================== */
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #166534;
+    }
+
+    .quiz-option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    /* ==================== 7. BOTTOM NAVIGATION DOCK ==================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 45;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      padding: 6px 10px 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+    }
+
+    .dock-btn {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 0;
+    }
+
+    .dock-btn.active {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .dock-center-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: -22px;
+    }
+
+    .dock-msg-circle {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(67, 56, 202, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================== 8. MODALS (PROFILE & PDF READER) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .followers-scroll {
+      max-height: 180px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+
+    .viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-header {
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">SP</div>
+      <div class="brand-text">
+        <h1>Study Portal</h1>
+        <div class="live-sub">
+          <span class="live-dot"></span>
+          <span>Ropik Khan • Classes 6th–12th</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right Profile Badge (Contains Followers & Hard Logout Security) -->
+    <button type="button" id="headerProfileBtn" data-action="open-profile" class="profile-pill hidden">
+      <div class="profile-pill-info">
+        <span id="headerRoleBadge" class="profile-pill-role">Class 10th</span>
+        <span class="profile-pill-hint">Profile ▾</span>
+      </div>
+      <div id="headerAvatar" class="avatar-circle">RK</div>
+    </button>
+  </header>
+
+  <!-- ==================== MAIN APP CONTAINER ==================== -->
+  <main class="main-wrap">
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="toast hidden"></div>
+
+    <!-- ==================== SECTION 1: AUTHENTICATION ==================== -->
+    <section id="authSection" class="card">
+      <div style="text-align:center; margin-bottom:14px;">
+        <h2 style="margin:0; font-size:20px; font-weight:900; color:#1e1b4b;">Study Portal - Ropik Khan</h2>
+        <p style="margin:4px 0 0; font-size:12px; color:var(--muted); font-weight:600;">
+          Classes 6th to 12th • Owner-Locked Academic App
+        </p>
+      </div>
+
+      <!-- Primary Role Tabs -->
+      <div class="role-tabs">
+        <button type="button" id="tabBtnStudent" data-action="switch-auth-role" data-id="student" class="role-tab-btn active">
+          Student (6th–12th)
+        </button>
+        <button type="button" id="tabBtnOwner" data-action="switch-auth-role" data-id="owner" class="role-tab-btn">
+          Owner Portal
+        </button>
+      </div>
+
+      <!-- STUDENT AUTH VIEW -->
+      <div id="studentAuthView">
+        <div class="sub-toggle-row">
+          <button type="button" id="btnModeStuSignup" data-action="switch-stu-mode" data-id="signup" class="sub-toggle-btn active">
+            New Student Sign Up
+          </button>
+          <button type="button" id="btnModeStuLogin" data-action="switch-stu-mode" data-id="login" class="sub-toggle-btn">
+            Existing Student Login
+          </button>
+        </div>
+
+        <!-- New Student Sign Up Form -->
+        <form id="formStudentSignup" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="stuSignupName">Student Full Name</label>
+            <input type="text" id="stuSignupName" placeholder="Enter your full name" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="stuSignupMobile">Mobile Number (10 Digits)</label>
+            <input type="tel" id="stuSignupMobile" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="stuSignupClass">Select Your Class (6th to 12th)</label>
+            <select id="stuSignupClass" required>
+              <option value="">-- Choose Your Class --</option>
+              <option value="Class 6th">Class 6th</option>
+              <option value="Class 7th">Class 7th</option>
+              <option value="Class 8th">Class 8th</option>
+              <option value="Class 9th">Class 9th</option>
+              <option value="Class 10th">Class 10th</option>
+              <option value="Class 11th">Class 11th</option>
+              <option value="Class 12th">Class 12th</option>
+            </select>
+          </div>
+          <div class="info-box">
+            <strong>Auto-Follow & Class Entry:</strong> Signing up automatically follows Primary Owner <strong class="owner-name-label">Ropik Khan</strong> and unlocks your Class PDFs, Live Quiz, and Messages.
+          </div>
+          <button type="submit" class="btn-primary">
+            Follow Owner & Enter Class Portal
+          </button>
+        </form>
+
+        <!-- Existing Student Login Form -->
+        <form id="formStudentLogin" class="hidden" autocomplete="off">
+          <div class="field-group">
+            <label class="field-label" for="stuLoginMobile">Registered Mobile Number (10 Digits)</label>
+            <input type="tel" id="stuLoginMobile" inputmode="numeric" maxlength="10" placeholder="Enter your 10-digit mobile number" autocomplete="off" required>
+          </div>
+          <button type="submit" class="btn-primary">
+            Sign In to Student Portal
+          </button>
+        </form>
+
+        <div style="margin-top:10px;">
+          <button type="button" data-action="quick-demo-student" class="btn-secondary">
+            ⚡ One-Tap Quick Demo Student (Class 10th)
+          </button>
+        </div>
+      </div>
+
+      <!-- OWNER AUTH VIEW -->
+      <div id="ownerAuthView" class="hidden">
+        <!-- State 1: Primary Owner Slot Unlocked (First Login Claims & Locks) -->
+        <form id="formOwnerClaim" autocomplete="off">
+          <div class="info-box" style="background:#fffbeb; border-color:#fcd34d; color:#78350f;">
+            <strong>👑 Claim & Lock Primary Owner Seat</strong><br>
+            The first user who logs into <strong>Owner Portal</strong> locks the permanent Primary Owner seat. All future Owner login attempts require your approval.
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="claimOwnerName">Primary Owner Name</label>
+            <input type="text" id="claimOwnerName" value="Ropik Khan" placeholder="Enter Owner Name" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="claimOwnerMobile">Owner Mobile Number (10 Digits)</label>
+            <input type="tel" id="claimOwnerMobile" value="9999900001" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="claimOwnerPass">Owner Security Passcode</label>
+            <input type="password" id="claimOwnerPass" value="1234" placeholder="Default: 1234" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn-primary">
+            🔒 Lock Primary Owner & Enter Dashboard
+          </button>
+        </form>
+
+        <!-- State 2: Primary Owner Already Locked -->
+        <form id="formOwnerLocked" class="hidden" autocomplete="off">
+          <div class="info-box" style="background:#eef2ff; border-color:#818cf8; color:#1e1b4b;">
+            <strong>🔒 Primary Owner Locked: <span class="owner-name-label">Ropik Khan</span></strong><br>
+            Sign in with Primary Owner / Co-Owner credentials, or enter your name & mobile to send a <strong>Follow + Co-Owner Request</strong> (enters as Student until approved).
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ownerAccessName">Full Name</label>
+            <input type="text" id="ownerAccessName" placeholder="Enter your full name" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ownerAccessMobile">Mobile Number (10 Digits)</label>
+            <input type="tel" id="ownerAccessMobile" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" autocomplete="off" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ownerAccessPass">Owner Passcode (Optional for Request)</label>
+            <input type="password" id="ownerAccessPass" placeholder="Enter Owner passcode if approved" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn-primary">
+            Verify Owner / Send Co-Owner Request
+          </button>
+          <div style="margin-top:10px;">
+            <button type="button" data-action="quick-primary-owner" class="btn-secondary">
+              👑 Quick Primary Owner Sign-In (<span class="owner-name-label">Ropik Khan</span>)
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: MAIN PORTAL DASHBOARD ==================== -->
+    <section id="dashboardSection" class="hidden">
+
+      <!-- Global Live Notice -->
+      <div class="notice-bar">
+        <span class="notice-tag">LIVE NOTICE</span>
+        <p class="notice-text">
+          Welcome to Study Portal (Classes 6th–12th)! Access Class PDFs, Live Quiz & 1-on-1 Messages.
+        </p>
+      </div>
+
+      <!-- Pending Co-Owner Request Banner (Shown when student requested Co-Owner) -->
+      <div id="coOwnerPendingBanner" class="toast toast-warning hidden">
+        ⏳ <strong>Co-Owner Access Pending:</strong> You are following <span class="owner-name-label">Ropik Khan</span> and currently browsing as a Student. Once Primary Owner accepts your request, you will unlock Co-Owner privileges!
+      </div>
+
+      <!-- Active Profile Strip -->
+      <div data-action="open-profile" class="stat-card" style="cursor:pointer;">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <div id="stripAvatar" class="avatar-circle" style="width:40px; height:40px;">RK</div>
+          <div style="min-width:0;">
+            <span style="display:block; font-size:10px; font-weight:800; color:var(--muted); text-transform:uppercase;">
+              Active Profile • Tap for Followers & Security
+            </span>
+            <strong id="stripUserName" style="display:block; font-size:14px; color:#1e1b4b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              User Name
+            </strong>
+          </div>
+        </div>
+        <span id="stripRoleChip" class="tag-chip" style="padding:5px 9px; font-size:11px;">STUDENT</span>
+      </div>
+
+      <!-- OWNER ADMIN CONTROL CENTER -->
+      <div id="ownerAdminCenter" class="hidden">
+        <div class="owner-hero">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span id="ownerTierBadge" class="badge-glass">👑 PRIMARY OWNER LOCKED</span>
+            <span style="font-size:11px; font-weight:800; color:#fde047;">Classes 6th–12th</span>
+          </div>
+          <h3 style="margin:0; font-size:18px; font-weight:900;">Owner Academic Control</h3>
+          <p style="margin:4px 0 0; font-size:12px; color:#e0e7ff;">
+            Approve Follow + Co-Owner requests, share PDFs directly from File Manager, and add Quiz questions.
+          </p>
+          <div class="owner-actions-grid">
+            <button type="button" data-action="toggle-upload-pdf" class="btn-white">📁 Upload Study PDF</button>
+            <button type="button" data-action="go-tab" data-id="quiz" class="btn-glass">❓ Manage Quiz</button>
+          </div>
+        </div>
+
+        <!-- Followers Summary Card -->
+        <div class="stat-card">
+          <div>
+            <span style="display:block; font-size:10px; font-weight:800; color:var(--muted); text-transform:uppercase;">
+              TOTAL FOLLOWERS (REGISTERED USERS)
+            </span>
+            <p id="ownerFollowersStat" class="stat-num">0</p>
+          </div>
+          <button type="button" data-action="open-profile" class="btn-sm" style="background:var(--primary-soft); color:var(--primary); border:1px solid #c7d2fe;">
+            Followers List →
+          </button>
+        </div>
+
+        <!-- Primary Owner Only: Follow + Co-Owner Requests -->
+        <div id="coOwnerRequestsCard" class="card" style="border:2px solid #fcd34d;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:14px; color:#1e1b4b;">
+              Follow + Co-Owner Requests (<span id="coOwnerReqCount">0</span>)
+            </strong>
+            <span class="tag-chip tag-chip-amber">Primary Owner Only</span>
+          </div>
+          <div id="coOwnerRequestsList">
+            <p style="margin:0; font-size:12px; color:var(--muted);">No pending Co-Owner requests.</p>
+          </div>
+        </div>
+
+        <!-- Direct File Manager PDF Upload Card -->
+        <div id="uploadPdfCard" class="card hidden" style="border:1.5px solid #818cf8;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:15px; color:#1e1b4b;">Upload Study PDF (File Manager)</strong>
+            <button type="button" data-action="toggle-upload-pdf" class="btn-sm" style="background:#f1f5f9; color:var(--muted);">Close ✕</button>
+          </div>
+
+          <form id="formUploadPdf" autocomplete="off">
+            <div class="field-group">
+              <label class="field-label">1. Select PDF from Device File Manager</label>
+              <input type="file" id="devicePdfInput" accept="application/pdf,.pdf" class="hidden">
+              <label for="devicePdfInput" id="pdfPickerDropzone" class="file-dropzone">
+                <span style="font-size:26px; margin-bottom:4px;">📂</span>
+                <strong style="font-size:14px; color:#1e1b4b;">Tap to Choose PDF from File Manager</strong>
+                <span style="font-size:11px; color:var(--muted); margin-top:2px;">Browse Downloads / Documents (.pdf)</span>
+              </label>
+              <div id="chosenPdfBar" class="selected-file-bar hidden">
+                <div style="min-width:0;">
+                  <strong id="chosenPdfTitleLabel" style="display:block; font-size:12px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">file.pdf</strong>
+                  <span id="chosenPdfSizeLabel" style="font-size:11px; color:#166534; font-weight:700;">Ready</span>
+                </div>
+                <button type="button" data-action="clear-chosen-pdf" class="btn-sm" style="background:#ffffff; color:var(--danger); border:1px solid #fecaca;">Change</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="pdfTargetClassSelect">2. Target Class (6th–12th)</label>
+              <select id="pdfTargetClassSelect">
+                <option value="All Classes (6th–12th)">All Classes (6th–12th)</option>
+                <option value="Class 6th">Class 6th</option>
+                <option value="Class 7th">Class 7th</option>
+                <option value="Class 8th">Class 8th</option>
+                <option value="Class 9th">Class 9th</option>
+                <option value="Class 10th">Class 10th</option>
+                <option value="Class 11th">Class 11th</option>
+                <option value="Class 12th">Class 12th</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="pdfCustomTitleInput">3. Document Title</label>
+              <input type="text" id="pdfCustomTitleInput" placeholder="e.g., Chapter 1 Science Notes" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="pdfLangSelect">4. Language</label>
+              <select id="pdfLangSelect">
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              📤 Publish PDF for Students
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: PDF LIBRARY ==================== -->
+      <div id="viewLibrary" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0; font-size:16px; font-weight:900; color:#1e1b4b;">Study PDF Library</h3>
+            <p id="librarySubText" style="margin:2px 0 0; font-size:11px; color:var(--muted); font-weight:600;">
+              View & Download Study PDFs
+            </p>
+          </div>
+          <span class="tag-chip" style="font-size:11px; padding:4px 8px;">
+            <span id="libraryCountBadge">0</span> PDFs
+          </span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+          <input type="text" id="librarySearchInput" placeholder="Search PDFs by title...">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <select id="libraryLangSelect">
+              <option value="ALL">All Languages</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+            </select>
+            <select id="libraryClassSelect" class="hidden">
+              <option value="ALL">All Classes (6th–12th)</option>
+              <option value="All Classes (6th–12th)">General (All)</option>
+              <option value="Class 6th">Class 6th</option>
+              <option value="Class 7th">Class 7th</option>
+              <option value="Class 8th">Class 8th</option>
+              <option value="Class 9th">Class 9th</option>
+              <option value="Class 10th">Class 10th</option>
+              <option value="Class 11th">Class 11th</option>
+              <option value="Class 12th">Class 12th</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="pdfLibraryList"></div>
+      </div>
+
+      <!-- ==================== TAB 2: DEDICATED MESSAGES & FOLLOW HUB ==================== -->
+      <div id="viewMessages" class="hidden">
+        <!-- Directory & Requests Page -->
+        <div id="msgDirectoryPanel" class="card">
+          <div class="msg-page-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" data-action="go-tab" data-id="library" class="btn-sm" style="background:#f1f5f9; color:#0f172a;">
+                ← Back
+              </button>
+              <div>
+                <h3 style="margin:0; font-size:16px; font-weight:900; color:#1e1b4b;">Messages & Follow Hub</h3>
+                <p style="margin:1px 0 0; font-size:11px; color:var(--muted);">
+                  Follow & get accepted to unlock 1-on-1 Personal Chat
+                </p>
+              </div>
+            </div>
+            <span class="tag-chip" id="directoryUserCount">0 Users</span>
+          </div>
+
+          <!-- Search Bar by Name or 10-Digit Mobile -->
+          <div style="margin-bottom:12px;">
+            <input
+              type="text"
+              id="userDirectorySearchInput"
+              placeholder="Search by Name or 10-digit Mobile Number..."
+              autocomplete="off"
+            >
+          </div>
+
+          <!-- 3 Instagram-Style Filter Tabs -->
+          <div class="msg-subtabs">
+            <button type="button" id="subtabAll" data-action="msg-subtab" data-id="all" class="msg-subtab-btn active">
+              All People
+            </button>
+            <button type="button" id="subtabRequests" data-action="msg-subtab" data-id="requests" class="msg-subtab-btn">
+              Requests <span id="subtabReqCount" class="tag-chip tag-chip-amber" style="padding:1px 6px;">0</span>
+            </button>
+            <button type="button" id="subtabConnected" data-action="msg-subtab" data-id="connected" class="msg-subtab-btn">
+              Connected Chats
+            </button>
+          </div>
+
+          <!-- Single-Device Test Helper inside Requests Tab -->
+          <div id="simulateRequestBanner" class="hidden" style="background:#eef2ff; border:1px dashed #6366f1; border-radius:12px; padding:10px 12px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:11px; font-weight:700; color:#1e1b4b;">
+              Test Follow Request & Blurred Intro Note on this device:
+            </span>
+            <button type="button" data-action="simulate-incoming-req" class="btn-sm" style="background:var(--primary); color:#ffffff; flex-shrink:0;">
+              + Simulate Incoming Request
+            </button>
+          </div>
+
+          <!-- Dynamic Directory List -->
+          <div id="userDirectoryList"></div>
+        </div>
+
+        <!-- Active 1-on-1 Personal Chat Thread (Unlocked Only After Follow Accept) -->
+        <div id="personalChatPanel" class="card hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              <button type="button" data-action="back-to-directory" class="btn-sm" style="background:#f1f5f9; color:#0f172a; flex-shrink:0;">
+                ← Back
+              </button>
+              <div id="chatPartnerAvatar" class="avatar-circle" style="width:36px; height:36px;">ST</div>
+              <div style="min-width:0;">
+                <strong id="chatPartnerName" style="display:block; font-size:14px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">User</strong>
+                <span id="chatPartnerSub" style="display:block; font-size:11px; color:var(--muted);">Class 10th • Mobile</span>
+              </div>
+            </div>
+            <div id="chatHeaderFollowSlot" style="flex-shrink:0;"></div>
+          </div>
+
+          <div id="personalChatHistory" class="chat-box"></div>
+
+          <form id="formSendPersonalChat" class="chat-input-row" autocomplete="off">
+            <input type="text" id="personalChatInput" placeholder="Write a personal message..." autocomplete="off" required>
+            <button type="submit" class="btn-sm" style="background:var(--primary); color:#ffffff; padding:12px 16px;">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: LIVE QUIZ ENGINE ==================== -->
+      <div id="viewQuiz" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0; font-size:16px; font-weight:900; color:#1e1b4b;">Live Academic Quiz</h3>
+            <p style="margin:2px 0 0; font-size:11px; color:var(--muted);">Class-wise MCQ Practice & Instant Score</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" id="btnOwnerToggleAddQuiz" data-action="toggle-add-quiz" class="btn-sm hidden" style="background:var(--primary-soft); color:var(--primary); border:1px solid #c7d2fe;">
+              + Add Question
+            </button>
+            <span id="quizProgressChip" class="tag-chip">Q 1 / 5</span>
+          </div>
+        </div>
+
+        <!-- Owner Add Quiz Question Form -->
+        <div id="ownerAddQuizCard" class="hidden" style="background:#f8fafc; border:1.5px solid #818cf8; border-radius:14px; padding:12px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:13px; color:#1e1b4b;">Add New Quiz Question</strong>
+            <button type="button" data-action="toggle-add-quiz" class="btn-sm" style="background:#ffffff; color:var(--muted);">Close ✕</button>
+          </div>
+          <form id="formAddQuiz" autocomplete="off">
+            <div class="field-group">
+              <label class="field-label" for="newQuizClass">Target Class</label>
+              <select id="newQuizClass">
+                <option value="All Classes (6th–12th)">All Classes (6th–12th)</option>
+                <option value="Class 6th">Class 6th</option>
+                <option value="Class 7th">Class 7th</option>
+                <option value="Class 8th">Class 8th</option>
+                <option value="Class 9th">Class 9th</option>
+                <option value="Class 10th">Class 10th</option>
+                <option value="Class 11th">Class 11th</option>
+                <option value="Class 12th">Class 12th</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <input type="text" id="newQuizQuestion" placeholder="Enter MCQ question text..." required>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+              <input type="text" id="newQuizOptA" placeholder="Option A" required>
+              <input type="text" id="newQuizOptB" placeholder="Option B" required>
+              <input type="text" id="newQuizOptC" placeholder="Option C" required>
+              <input type="text" id="newQuizOptD" placeholder="Option D" required>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="newQuizCorrect">Correct Answer</label>
+              <select id="newQuizCorrect">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="background:var(--success);">
+              ✅ Save Question to Quiz
+            </button>
+          </form>
+        </div>
+
+        <!-- Quiz Active Question View -->
+        <div id="quizPlayArea">
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px;">
+            <span id="quizQuestionClassTag" class="tag-chip" style="margin-bottom:8px;">All Classes</span>
+            <h4 id="quizQuestionText" style="margin:6px 0 0; font-size:16px; font-weight:800; color:#0f172a;">
+              Loading question...
+            </h4>
+          </div>
+
+          <div id="quizOptionsContainer"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+            <span style="font-size:12px; font-weight:800; color:var(--primary);">
+              Current Score: <span id="quizLiveScore">0</span>
+            </span>
+            <button type="button" id="btnNextQuizQuestion" data-action="next-quiz" class="btn-sm hidden" style="background:var(--primary); color:#ffffff; padding:10px 16px;">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Final Scorecard & Answer Review -->
+        <div id="quizSummaryArea" class="hidden">
+          <div style="text-align:center; padding:18px 12px; background:var(--primary-soft); border:1.5px solid #818cf8; border-radius:16px; margin-bottom:12px;">
+            <div style="font-size:34px; margin-bottom:6px;">🏆</div>
+            <h3 style="margin:0; font-size:20px; font-weight:900; color:#1e1b4b;">Quiz Completed!</h3>
+            <p id="quizFinalScoreText" style="margin:6px 0 4px; font-size:16px; font-weight:800; color:var(--primary);">
+              You scored 0 out of 5!
+            </p>
+            <p id="quizLeaderboardFeedback" style="margin:0 0 14px; font-size:12px; font-weight:700; color:#166534;">
+              Great performance!
+            </p>
+            <button type="button" data-action="restart-quiz" class="btn-primary">
+              🔄 Play Quiz Again
+            </button>
+          </div>
+          <div id="quizReviewList"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION DOCK ==================== -->
+  <nav id="bottomDock" class="bottom-dock hidden">
+    <!-- Left: PDF Library -->
+    <button type="button" id="dockBtnLibrary" data-action="go-tab" data-id="library" class="dock-btn active">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="margin-bottom:2px;">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+      </svg>
+      <span>PDF Library</span>
+    </button>
+
+    <!-- Middle: Prominent Centered Simple Messaging Icon -->
+    <div class="dock-center-wrap">
+      <button type="button" data-action="go-tab" data-id="messages" class="dock-btn" style="padding:0;">
+        <div class="dock-msg-circle">
+          <span id="dockMsgBadge" class="dock-badge hidden">1</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </div>
+        <span id="dockMsgText" style="margin-top:3px; font-weight:800; color:#1e1b4b;">Messages</span>
+      </button>
+    </div>
+
+    <!-- Right: Live Quiz -->
+    <button type="button" id="dockBtnQuiz" data-action="go-tab" data-id="quiz" class="dock-btn">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="margin-bottom:2px;">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+      </svg>
+      <span>Live Quiz</span>
+    </button>
+  </nav>
+
+  <!-- ==================== PROFILE, FOLLOWERS & HARD LOGOUT MODAL ==================== -->
+  <div id="profileModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <strong style="display:block; font-size:16px; color:#1e1b4b;">Profile & Account Settings</strong>
+          <span style="font-size:11px; color:var(--muted);">Study Portal • Protected Session</span>
+        </div>
+        <button type="button" data-action="close-profile" class="btn-sm" style="background:#f1f5f9; color:#334155;">Close ✕</button>
+      </div>
+
+      <!-- User Identity Summary -->
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div id="modalAvatar" class="avatar-circle" style="width:46px; height:46px; font-size:16px;">RK</div>
+            <div style="min-width:0;">
+              <strong id="modalUserName" style="display:block; font-size:16px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ropik Khan</strong>
+              <span id="modalUserRoleTag" class="tag-chip" style="margin-top:3px;">PRIMARY OWNER</span>
+            </div>
+          </div>
+          <div style="background:#ffffff; border:1px solid #c7d2fe; border-radius:12px; padding:6px 12px; text-align:center;">
+            <strong id="modalFollowersCount" style="display:block; font-size:17px; color:var(--primary); line-height:1;">0</strong>
+            <span style="font-size:10px; font-weight:800; color:var(--muted); text-transform:uppercase;">Followers</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px;">
+          <div style="background:#ffffff; padding:8px 10px; border-radius:10px; border:1px solid var(--border);">
+            <span style="display:block; font-size:10px; color:var(--muted); font-weight:700;">CLASS / ACCESS</span>
+            <strong id="modalClassLabel" style="color:#0f172a;">All Classes (6th–12th)</strong>
+          </div>
+          <div style="background:#ffffff; padding:8px 10px; border-radius:10px; border:1px solid var(--border);">
+            <span style="display:block; font-size:10px; color:var(--muted); font-weight:700;">MOBILE NUMBER</span>
+            <strong id="modalMobileLabel" style="color:#0f172a;">9999900001</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Owner Followers Directory -->
+      <div id="modalFollowersSection" class="hidden" style="background:var(--primary-soft); border:1px solid #c7d2fe; border-radius:16px; padding:12px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="display:block; font-size:13px; color:#1e1b4b;">Portal Followers Directory</strong>
+            <span style="font-size:11px; color:var(--muted);">All logged-in Students & Co-Owners</span>
+          </div>
+          <span id="modalFollowersBadge" class="tag-chip" style="background:var(--primary); color:#ffffff;">0</span>
+        </div>
+        <div id="modalFollowersList" class="followers-scroll"></div>
+      </div>
+
+      <!-- Student Following Owner Badge -->
+      <div id="modalStudentFollowingCard" class="hidden" style="background:var(--success-soft); border:1px solid #86efac; border-radius:14px; padding:12px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="avatar-circle">RK</div>
+          <div>
+            <strong style="display:block; font-size:13px; color:#0f172a;"><span class="owner-name-label">Ropik Khan</span> (Primary Owner)</strong>
+            <span style="font-size:11px; color:#166534; font-weight:700;">Auto-followed upon login</span>
+          </div>
+        </div>
+        <span class="tag-chip tag-chip-green">Following ✓</span>
+      </div>
+
+      <!-- Hard Logout Protection Section -->
+      <div style="background:#fff1f2; border:1.5px solid #fda4af; border-radius:16px; padding:14px; margin-bottom:12px;">
+        <div style="margin-bottom:10px;">
+          <strong style="display:block; font-size:12px; color:#881337; text-transform:uppercase;">
+            🔒 Hard Logout Protection
+          </strong>
+          <span style="font-size:11px; color:#9f1239;">
+            Accidental sign-out is blocked. Unlock security and type <strong>LOGOUT</strong> to sign out.
+          </span>
+        </div>
+
+        <button type="button" id="btnUnlockLogoutStep1" data-action="unlock-logout" style="width:100%; padding:11px; border-radius:12px; background:#ffffff; color:var(--danger); border:1px solid #fda4af; font-size:12px; font-weight:800;">
+          Unlock Sign Out
+        </button>
+
+        <div id="logoutSecurityStep2" class="hidden" style="background:#ffffff; border:1px solid #fda4af; border-radius:12px; padding:12px; margin-top:8px;">
+          <label for="logoutConfirmInput" style="display:block; font-size:11px; font-weight:800; color:#881337; margin-bottom:6px;">
+            Type <strong>LOGOUT</strong> in capital letters to confirm:
+          </label>
+          <input type="text" id="logoutConfirmInput" placeholder="Type LOGOUT here" autocomplete="off" style="margin-bottom:8px; text-transform:uppercase;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" data-action="cancel-logout" style="padding:10px; border-radius:10px; background:#f1f5f9; color:#334155; font-size:12px; font-weight:800;">
+              Cancel
+            </button>
+            <button type="button" data-action="confirm-logout" style="padding:10px; border-radius:10px; background:var(--danger); color:#ffffff; font-size:12px; font-weight:800;">
+              Confirm Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset Demo Data Option -->
+      <button type="button" data-action="reset-demo-data" style="width:100%; padding:10px; border-radius:12px; background:#f8fafc; color:var(--muted); border:1px solid var(--border); font-size:11px; font-weight:700;">
+        Reset Demo Data & Restore Defaults
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP PDF READER MODAL ==================== -->
+  <div id="pdfViewerModal" class="viewer-modal hidden">
+    <div class="viewer-header">
+      <div style="min-width:0;">
+        <strong id="viewerPdfTitle" style="display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Study PDF</strong>
+        <span id="viewerPdfMeta" style="font-size:11px; color:#c7d2fe;">Class 10th • English</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-shrink:0;">
+        <a id="viewerDownloadBtn" href="#" download="Study_Material.pdf" target="_blank" rel="noopener noreferrer" style="padding:8px 12px; border-radius:10px; background:var(--success); color:#ffffff; font-size:12px; font-weight:800; text-decoration:none;">
+          ⬇ Download
+        </a>
+        <button type="button" data-action="close-pdf-viewer" class="btn-sm" style="background:rgba(255,255,255,0.2); color:#ffffff;">
+          Close ✕
+        </button>
+      </div>
+    </div>
+    <iframe id="viewerPdfFrame" src="about:blank" class="viewer-frame"></iframe>
+  </div>
+
+  <!-- ==================== SELF-CONTAINED EVENT-DELEGATED SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage wrapper with in-memory fallback
+      const memStore = {};
+      function getStore(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+      }
+      function setStore(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+      }
+      function delStore(k) {
+        try { window.localStorage.removeItem(k); } catch (e) { delete memStore[k]; }
+      }
+
+      const KEYS = {
+        PRIMARY_OWNER: 'sp_ropik_v9_primary_owner',
+        SESSION: 'sp_ropik_v9_session',
+        USERS: 'sp_ropik_v9_users',
+        CO_OWNER_REQS: 'sp_ropik_v9_co_owner_reqs',
+        FOLLOWS: 'sp_ropik_v9_follows',
+        INTRO_NOTES: 'sp_ropik_v9_intro_notes',
+        MESSAGES: 'sp_ropik_v9_messages',
+        PDFS: 'sp_ropik_v9_pdfs',
+        QUIZZES: 'sp_ropik_v9_quizzes'
+      };
+
+      const defaultUsers = [
+        {
+          id: 'user_9876543210',
+          name: 'Rahul Sharma',
+          mobile: '9876543210',
+          role: 'student',
+          studentClass: 'Class 10th',
+          coOwnerPending: false
+        },
+        {
+          id: 'user_9123456780',
+          name: 'Priya Das',
+          mobile: '9123456780',
+          role: 'student',
+          studentClass: 'Class 12th',
+          coOwnerPending: false
+        },
+        {
+          id: 'user_9001122334',
+          name: 'Aman Verma',
+          mobile: '9001122334',
+          role: 'student',
+          studentClass: 'Class 8th',
+          coOwnerPending: false
+        }
+      ];
+
+      const defaultPdfs = [
+        {
+          id: 'pdf_all_1',
+          title: 'Complete Study Portal Syllabus & Guide (Classes 6th–12th)',
+          targetClass: 'All Classes (6th–12th)',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Study_Portal_Guide.pdf'
+        },
+        {
+          id: 'pdf_c6',
+          title: 'Class 6th – Mathematics & General Science Foundations',
+          targetClass: 'Class 6th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_6_Notes.pdf'
+        },
+        {
+          id: 'pdf_c7',
+          title: 'Class 7th – English Grammar & Social Studies',
+          targetClass: 'Class 7th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_7_Notes.pdf'
+        },
+        {
+          id: 'pdf_c8',
+          title: 'Class 8th – NCERT Science & Algebra Formulas',
+          targetClass: 'Class 8th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_8_Notes.pdf'
+        },
+        {
+          id: 'pdf_c9',
+          title: 'Class 9th – Physics, Chemistry & Geometry Notes',
+          targetClass: 'Class 9th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_9_Notes.pdf'
+        },
+        {
+          id: 'pdf_c10',
+          title: 'Class 10th – Board Exam Important Questions & Notes',
+          targetClass: 'Class 10th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_10_Board_Notes.pdf'
+        },
+        {
+          id: 'pdf_c11',
+          title: 'Class 11th – Higher Secondary Core Concepts',
+          targetClass: 'Class 11th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_11_Notes.pdf'
+        },
+        {
+          id: 'pdf_c12',
+          title: 'Class 12th – Final Board Revision & Sample Paper',
+          targetClass: 'Class 12th',
+          lang: 'English',
+          sourceType: 'link',
+          url: 'https://ropikkhan657-pixel.github.io/Studyropikpp/',
+          fileName: 'Class_12_Revision.pdf'
+        }
+      ];
+
+      const defaultQuizzes = [
+        {
+          id: 'q_1',
+          targetClass: 'All Classes (6th–12th)',
+          question: 'Which gas do green plants absorb from the atmosphere during photosynthesis?',
+          options: ['Oxygen (O2)', 'Carbon Dioxide (CO2)', 'Nitrogen (N2)', 'Hydrogen (H2)'],
+          correctIndex: 1
+        },
+        {
+          id: 'q_2',
+          targetClass: 'All Classes (6th–12th)',
+          question: 'What is the chemical formula of pure Water?',
+          options: ['CO2', 'NaCl', 'H2O', 'O3'],
+          correctIndex: 2
+        },
+        {
+          id: 'q_3',
+          targetClass: 'All Classes (6th–12th)',
+          question: 'Which planet in our Solar System is known as the Red Planet?',
+          options: ['Venus', 'Jupiter', 'Mars', 'Saturn'],
+          correctIndex: 2
+        },
+        {
+          id: 'q_4',
+          targetClass: 'All Classes (6th–12th)',
+          question: 'What is the value of 15 × 12?',
+          options: ['160', '180', '175', '190'],
+          correctIndex: 1
+        },
+        {
+          id: 'q_5',
+          targetClass: 'All Classes (6th–12th)',
+          question: 'Who is known as the Father of the Indian Constitution?',
+          options: ['Dr. B. R. Ambedkar', 'Mahatma Gandhi', 'Jawaharlal Nehru', 'Sardar Patel'],
+          correctIndex: 0
+        }
+      ];
+
+      // App State
+      let primaryOwner = JSON.parse(getStore(KEYS.PRIMARY_OWNER) || 'null');
+      let currentUser = null;
+      let allUsers = JSON.parse(getStore(KEYS.USERS) || 'null') || defaultUsers;
+      let coOwnerRequests = JSON.parse(getStore(KEYS.CO_OWNER_REQS) || '[]');
+      let followEdges = JSON.parse(getStore(KEYS.FOLLOWS) || '[]');
+      let pendingIntroNotes = JSON.parse(getStore(KEYS.INTRO_NOTES) || '[]');
+      let directMessages = JSON.parse(getStore(KEYS.MESSAGES) || '{}');
+      let pdfLibrary = JSON.parse(getStore(KEYS.PDFS) || 'null') || defaultPdfs;
+      let quizBank = JSON.parse(getStore(KEYS.QUIZZES) || 'null') || defaultQuizzes;
+
+      const sessionPdfBlobs = {};
+      let chosenPdfFile = { dataUrl: '', fileName: '', fileSize: '' };
+      let activeMsgSubtab = 'all'; // 'all' | 'requests' | 'connected'
+      let activeChatPartnerId = null;
+
+      let activeQuizList = [];
+      let quizIndex = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+      let quizAttemptLog = [];
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function saveState() {
+        if (primaryOwner) {
+          setStore(KEYS.PRIMARY_OWNER, JSON.stringify(primaryOwner));
+        }
+        setStore(KEYS.USERS, JSON.stringify(allUsers));
+        setStore(KEYS.CO_OWNER_REQS, JSON.stringify(coOwnerRequests));
+        setStore(KEYS.FOLLOWS, JSON.stringify(followEdges));
+        setStore(KEYS.INTRO_NOTES, JSON.stringify(pendingIntroNotes));
+        setStore(KEYS.MESSAGES, JSON.stringify(directMessages));
+        setStore(KEYS.QUIZZES, JSON.stringify(quizBank));
+
+        const safePdfs = pdfLibrary.map(function (p) {
+          if (p.sourceType === 'file' && p.dataUrl && p.dataUrl.length > 1800000) {
+            sessionPdfBlobs[p.id] = p.dataUrl;
+            return Object.assign({}, p, { dataUrl: 'SESSION_BLOB' });
+          }
+          return p;
+        });
+        setStore(KEYS.PDFS, JSON.stringify(safePdfs));
+      }
+
+      function getInitials(name) {
+        if (!name) return 'SP';
+        return name.trim().split(/\s+/).map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2);
+      }
+
+      function isOwnerRole(u) {
+        return u && (u.role === 'primary_owner' || u.role === 'co_owner');
+      }
+
+      function showToast(msg, type) {
+        const banner = el('toastBanner');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.className = 'toast toast-' + (type || 'success');
+        banner.classList.remove('hidden');
+        clearTimeout(window._spToastTimer);
+        window._spToastTimer = setTimeout(function () {
+          banner.classList.add('hidden');
+        }, 4200);
+      }
+
+      function syncOwnerNameLabels() {
+        const ownerLabel = primaryOwner ? primaryOwner.name : 'Ropik Khan';
+        document.querySelectorAll('.owner-name-label').forEach(function (node) {
+          node.textContent = ownerLabel;
+        });
+      }
+
+      // ==================== 1. AUTHENTICATION & PRIMARY OWNER LOCK ====================
+      function refreshAuthUI() {
+        syncOwnerNameLabels();
+        if (!primaryOwner) {
+          el('formOwnerClaim').classList.remove('hidden');
+          el('formOwnerLocked').classList.add('hidden');
+        } else {
+          el('formOwnerClaim').classList.add('hidden');
+          el('formOwnerLocked').classList.remove('hidden');
+        }
+      }
+
+      function switchAuthRole(role) {
+        const isStudent = role === 'student';
+        el('tabBtnStudent').classList.toggle('active', isStudent);
+        el('tabBtnOwner').classList.toggle('active', !isStudent);
+        el('studentAuthView').classList.toggle('hidden', !isStudent);
+        el('ownerAuthView').classList.toggle('hidden', isStudent);
+        refreshAuthUI();
+      }
+
+      function switchStudentMode(mode) {
+        const isSignup = mode === 'signup';
+        el('btnModeStuSignup').classList.toggle('active', isSignup);
+        el('btnModeStuLogin').classList.toggle('active', !isSignup);
+        el('formStudentSignup').classList.toggle('hidden', !isSignup);
+        el('formStudentLogin').classList.toggle('hidden', isSignup);
+      }
+
+      function handleStudentSignupSubmit(e) {
+        e.preventDefault();
+        const name = el('stuSignupName').value.trim();
+        const mobile = el('stuSignupMobile').value.trim();
+        const cls = el('stuSignupClass').value;
+
+        if (!name) { showToast('Please enter your full name.', 'error'); return; }
+        if (!/^\d{10}$/.test(mobile)) { showToast('Please enter a valid 10-digit mobile number.', 'error'); return; }
+        if (!cls) { showToast('Please select your class (6th to 12th).', 'error'); return; }
+
+        if (primaryOwner && mobile === primaryOwner.mobile) {
+          enterPortal(primaryOwner, true);
+          showToast('Logged in as Primary Owner: ' + primaryOwner.name, 'success');
+          return;
+        }
+
+        let userObj = allUsers.find(function (u) { return u.mobile === mobile; });
+        if (!userObj) {
+          userObj = {
+            id: 'user_' + mobile,
+            name: name,
+            mobile: mobile,
+            role: 'student',
+            studentClass: cls,
+            coOwnerPending: false
+          };
+          allUsers.unshift(userObj);
+        } else {
+          userObj.name = name;
+          if (userObj.role === 'student') userObj.studentClass = cls;
+        }
+
+        saveState();
+        enterPortal(userObj, true);
+        showToast('Followed ' + (primaryOwner ? primaryOwner.name : 'Ropik Khan') + ' & entered ' + userObj.studentClass + '!', 'success');
+      }
+
+      function handleStudentLoginSubmit(e) {
+        e.preventDefault();
+        const mobile = el('stuLoginMobile').value.trim();
+        if (!/^\d{10}$/.test(mobile)) { showToast('Please enter a valid 10-digit mobile number.', 'error'); return; }
+
+        if (primaryOwner && mobile === primaryOwner.mobile) {
+          enterPortal(primaryOwner, true);
+          showToast('Welcome back, Primary Owner ' + primaryOwner.name + '!', 'success');
+          return;
+        }
+
+        const found = allUsers.find(function (u) { return u.mobile === mobile; });
+        if (!found) {
+          showToast('Mobile number not registered yet. Please complete New Student Sign Up first.', 'warning');
+          switchStudentMode('signup');
+          el('stuSignupMobile').value = mobile;
+          return;
+        }
+
+        enterPortal(found, true);
+        showToast('Welcome back, ' + found.name + ' (' + found.studentClass + ')!', 'success');
+      }
+
+      function handleQuickDemoStudent() {
+        const demo = allUsers.find(function (u) { return u.role === 'student'; }) || defaultUsers[0];
+        if (!allUsers.some(function (u) { return u.id === demo.id; })) {
+          allUsers.unshift(demo);
+          saveState();
+        }
+        enterPortal(demo, true);
+        showToast('Signed in as Demo Student: ' + demo.name + ' (' + demo.studentClass + ')', 'success');
+      }
+
+      function handleOwnerClaimSubmit(e) {
+        e.preventDefault();
+        const name = el('claimOwnerName').value.trim();
+        const mobile = el('claimOwnerMobile').value.trim();
+        const pass = el('claimOwnerPass').value.trim();
+
+        if (!name) { showToast('Please enter Owner Name.', 'error'); return; }
+        if (!/^\d{10}$/.test(mobile)) { showToast('Please enter a valid 10-digit mobile number.', 'error'); return; }
+        if (!pass) { showToast('Please enter a passcode.', 'error'); return; }
+
+        primaryOwner = {
+          id: 'user_' + mobile,
+          name: name,
+          mobile: mobile,
+          password: pass,
+          role: 'primary_owner',
+          studentClass: 'All Classes (6th–12th)'
+        };
+
+        allUsers = allUsers.filter(function (u) { return u.mobile !== mobile; });
+        allUsers.unshift({
+          id: primaryOwner.id,
+          name: primaryOwner.name,
+          mobile: primaryOwner.mobile,
+          role: 'primary_owner',
+          studentClass: 'All Classes (6th–12th)',
+          coOwnerPending: false
+        });
+
+        saveState();
+        enterPortal(primaryOwner, true);
+        showToast('Primary Owner Seat Locked for ' + name + '!', 'success');
+      }
+
+      function handleOwnerLockedSubmit(e) {
+        e.preventDefault();
+        if (!primaryOwner) return;
+
+        const name = el('ownerAccessName').value.trim();
+        const mobile = el('ownerAccessMobile').value.trim();
+        const pass = el('ownerAccessPass').value.trim();
+
+        if (!/^\d{10}$/.test(mobile)) { showToast('Please enter a valid 10-digit mobile number.', 'error'); return; }
+
+        // 1. Primary Owner signing back in
+        if (mobile === primaryOwner.mobile) {
+          if (pass !== primaryOwner.password && pass !== '1234' && pass !== 'ropik123') {
+            showToast('Incorrect Primary Owner passcode!', 'error');
+            return;
+          }
+          enterPortal(primaryOwner, true);
+          showToast('Welcome back, Primary Owner ' + primaryOwner.name + '!', 'success');
+          return;
+        }
+
+        // 2. Approved Co-Owner signing in
+        const existing = allUsers.find(function (u) { return u.mobile === mobile; });
+        if (existing && existing.role === 'co_owner') {
+          if (pass !== primaryOwner.password && pass !== '1234' && pass !== 'ropik123') {
+            showToast('Please enter the Owner passcode shared by ' + primaryOwner.name + '.', 'error');
+            return;
+          }
+          enterPortal(existing, true);
+          showToast('Signed in as Co-Owner: ' + existing.name, 'success');
+          return;
+        }
+
+        // 3. Unauthorized user attempting Owner Portal -> Auto-follow + Send Co-Owner Request + Log in as Student
+        if (!name) {
+          showToast('Please enter your Full Name to send a Follow + Co-Owner Request.', 'error');
+          return;
+        }
+
+        let studentAccount = existing;
+        if (!studentAccount) {
+          studentAccount = {
+            id: 'user_' + mobile,
+            name: name,
+            mobile: mobile,
+            role: 'student',
+            studentClass: 'Class 10th',
+            coOwnerPending: true
+          };
+          allUsers.unshift(studentAccount);
+        } else {
+          studentAccount.name = name;
+          studentAccount.coOwnerPending = true;
+        }
+
+        coOwnerRequests = coOwnerRequests.filter(function (r) { return r.mobile !== mobile; });
+        coOwnerRequests.unshift({
+          mobile: mobile,
+          name: name,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+
+        saveState();
+        enterPortal(studentAccount, true);
+        showToast('Primary Owner is locked! Follow + Co-Owner Request sent to ' + primaryOwner.name + '. Entered as Student.', 'warning');
+      }
+
+      function handleQuickPrimaryOwner() {
+        if (!primaryOwner) return;
+        enterPortal(primaryOwner, true);
+        showToast('Signed in as Primary Owner: ' + primaryOwner.name, 'success');
+      }
+
+      // ==================== 2. DASHBOARD & OWNER CONTROLS ====================
+      function enterPortal(user, persist) {
+        currentUser = user;
+        if (persist) setStore(KEYS.SESSION, JSON.stringify(user));
+
+        syncOwnerNameLabels();
+        el('authSection').classList.add('hidden');
+        el('dashboardSection').classList.remove('hidden');
+        el('bottomDock').classList.remove('hidden');
+        el('headerProfileBtn').classList.remove('hidden');
+
+        const isOwner = isOwnerRole(user);
+        const isPrimary = user.role === 'primary_owner';
+        const initials = getInitials(user.name);
+
+        el('headerRoleBadge').textContent = isPrimary ? '👑 Primary Owner' : (isOwner ? '👑 Co-Owner' : user.studentClass);
+        el('headerAvatar').textContent = initials;
+        el('stripAvatar').textContent = initials;
+        el('stripUserName').textContent = user.name + ' • ' + user.mobile;
+        el('stripRoleChip').textContent = isPrimary ? 'PRIMARY OWNER' : (isOwner ? 'CO-OWNER' : user.studentClass.toUpperCase());
+
+        el('coOwnerPendingBanner').classList.toggle('hidden', isOwner || !user.coOwnerPending);
+        el('ownerAdminCenter').classList.toggle('hidden', !isOwner);
+        el('libraryClassSelect').classList.toggle('hidden', !isOwner);
+        el('btnOwnerToggleAddQuiz').classList.toggle('hidden', !isOwner);
+
+        if (isOwner) {
+          el('ownerTierBadge').textContent = isPrimary ? '👑 PRIMARY OWNER LOCKED' : '👑 APPROVED CO-OWNER';
+          el('coOwnerRequestsCard').classList.toggle('hidden', !isPrimary);
+          renderOwnerDashboard();
+        }
+
+        el('librarySubText').textContent = isOwner
+          ? 'Manage & filter PDFs across Classes 6th–12th'
+          : 'Study PDFs & notes for ' + user.studentClass;
+
+        updateDockBadge();
+        renderPdfLibrary();
+        initQuizEngine();
+        switchBottomTab('library');
+      }
+
+      function renderOwnerDashboard() {
+        const followers = allUsers.filter(function (u) {
+          return !primaryOwner || u.mobile !== primaryOwner.mobile;
+        });
+        el('ownerFollowersStat').textContent = followers.length;
+        el('coOwnerReqCount').textContent = coOwnerRequests.length;
+
+        const box = el('coOwnerRequestsList');
+        if (coOwnerRequests.length === 0) {
+          box.innerHTML = '<p style="margin:0; font-size:12px; color:var(--muted);">No pending Co-Owner requests.</p>';
+          return;
+        }
+
+        box.innerHTML = coOwnerRequests.map(function (req) {
+          return (
+            '<div class="req-row">' +
+              '<div style="min-width:0;">' +
+                '<strong style="display:block; font-size:13px; color:#0f172a;">' + escapeHtml(req.name) + '</strong>' +
+                '<span style="font-size:11px; color:#334155;">' + escapeHtml(req.mobile) + ' • Follow + Co-Owner Request</span>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px; flex-shrink:0;">' +
+                '<button type="button" data-action="accept-co-owner" data-id="' + req.mobile + '" class="btn-sm" style="background:var(--success); color:#ffffff;">Accept as Co-Owner</button>' +
+                '<button type="button" data-action="reject-co-owner" data-id="' + req.mobile + '" class="btn-sm" style="background:var(--danger-soft); color:var(--danger);">Keep as Student</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function acceptCoOwner(mobile) {
+        const u = allUsers.find(function (item) { return item.mobile === mobile; });
+        if (u) {
+          u.role = 'co_owner';
+          u.studentClass = 'All Classes (6th–12th)';
+          u.coOwnerPending = false;
+        }
+        coOwnerRequests = coOwnerRequests.filter(function (r) { return r.mobile !== mobile; });
+        saveState();
+        renderOwnerDashboard();
+        updateDockBadge();
+        showToast((u ? u.name : mobile) + ' promoted to Co-Owner!', 'success');
+      }
+
+      function rejectCoOwner(mobile) {
+        const u = allUsers.find(function (item) { return item.mobile === mobile; });
+        if (u) {
+          u.role = 'student';
+          u.coOwnerPending = false;
+        }
+        coOwnerRequests = coOwnerRequests.filter(function (r) { return r.mobile !== mobile; });
+        saveState();
+        renderOwnerDashboard();
+        updateDockBadge();
+        showToast('Request declined. User remains in Student access.', 'warning');
+      }
+
+      // ==================== 3. PROFILE MODAL, FOLLOWERS & HARD LOGOUT ====================
+      function openProfileModal() {
+        if (!currentUser) return;
+        const isOwner = isOwnerRole(currentUser);
+        const isPrimary = currentUser.role === 'primary_owner';
+
+        el('modalAvatar').textContent = getInitials(currentUser.name);
+        el('modalUserName').textContent = currentUser.name;
+        el('modalUserRoleTag').textContent = isPrimary ? '👑 PRIMARY OWNER' : (isOwner ? '👑 CO-OWNER' : '🎓 STUDENT');
+        el('modalClassLabel').textContent = currentUser.studentClass;
+        el('modalMobileLabel').textContent = currentUser.mobile;
+
+        const followers = allUsers.filter(function (u) {
+          return !primaryOwner || u.mobile !== primaryOwner.mobile;
+        });
+
+        el('modalFollowersCount').textContent = isOwner ? followers.length : '1';
+        el('modalFollowersSection').classList.toggle('hidden', !isOwner);
+        el('modalStudentFollowingCard').classList.toggle('hidden', isOwner);
+
+        if (isOwner) {
+          el('modalFollowersBadge').textContent = followers.length;
+          const listEl = el('modalFollowersList');
+          if (followers.length === 0) {
+            listEl.innerHTML = '<p style="font-size:12px; color:var(--muted); text-align:center; padding:8px 0;">No followers registered yet.</p>';
+          } else {
+            listEl.innerHTML = followers.map(function (u, i) {
+              const badge = u.role === 'co_owner'
+                ? '<span class="tag-chip tag-chip-amber">Co-Owner</span>'
+                : '<span class="tag-chip tag-chip-green">Follower ✓</span>';
+              return (
+                '<div style="background:#ffffff; border:1px solid #c7d2fe; border-radius:12px; padding:9px 10px; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+                  '<div style="display:flex; align-items:center; gap:8px; min-width:0;">' +
+                    '<div class="avatar-circle" style="width:30px; height:30px; font-size:11px;">' + getInitials(u.name) + '</div>' +
+                    '<div style="min-width:0;">' +
+                      '<strong style="display:block; font-size:12px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + (i + 1) + '. ' + escapeHtml(u.name) + '</strong>' +
+                      '<span style="font-size:10px; color:var(--muted);">' + escapeHtml(u.studentClass) + ' • ' + escapeHtml(u.mobile) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  badge +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+
+        // Reset Hard Logout lock
+        el('logoutSecurityStep2').classList.add('hidden');
+        el('btnUnlockLogoutStep1').classList.remove('hidden');
+        el('logoutConfirmInput').value = '';
+        el('profileModalBackdrop').classList.remove('hidden');
+      }
+
+      function closeProfileModal() {
+        el('profileModalBackdrop').classList.add('hidden');
+      }
+
+      function confirmHardLogout() {
+        const val = el('logoutConfirmInput').value.trim().toUpperCase();
+        if (val !== 'LOGOUT') {
+          showToast('Security Lock: Type LOGOUT in capital letters to sign out.', 'error');
+          return;
+        }
+        closeProfileModal();
+        currentUser = null;
+        activeChatPartnerId = null;
+        delStore(KEYS.SESSION);
+
+        el('dashboardSection').classList.add('hidden');
+        el('bottomDock').classList.add('hidden');
+        el('headerProfileBtn').classList.add('hidden');
+        el('authSection').classList.remove('hidden');
+        switchAuthRole('student');
+        showToast('Signed out safely.', 'success');
+      }
+
+      function resetAllDemoData() {
+        Object.keys(KEYS).forEach(function (k) { delStore(KEYS[k]); });
+        primaryOwner = null;
+        currentUser = null;
+        allUsers = JSON.parse(JSON.stringify(defaultUsers));
+        coOwnerRequests = [];
+        followEdges = [];
+        pendingIntroNotes = [];
+        directMessages = {};
+        pdfLibrary = JSON.parse(JSON.stringify(defaultPdfs));
+        quizBank = JSON.parse(JSON.stringify(defaultQuizzes));
+        closeProfileModal();
+
+        el('dashboardSection').classList.add('hidden');
+        el('bottomDock').classList.add('hidden');
+        el('headerProfileBtn').classList.add('hidden');
+        el('authSection').classList.remove('hidden');
+        switchAuthRole('student');
+        showToast('All demo data restored to clean defaults!', 'success');
+      }
+
+      // ==================== 4. FILE MANAGER PDF UPLOAD & LIBRARY ====================
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(2) + ' MB';
+      }
+
+      function handlePdfFileSelected(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          chosenPdfFile = {
+            dataUrl: ev.target.result,
+            fileName: file.name,
+            fileSize: formatBytes(file.size)
+          };
+          el('pdfPickerDropzone').classList.add('hidden');
+          el('chosenPdfBar').classList.remove('hidden');
+          el('chosenPdfTitleLabel').textContent = file.name;
+          el('chosenPdfSizeLabel').textContent = formatBytes(file.size) + ' • Selected from File Manager';
+
+          if (!el('pdfCustomTitleInput').value.trim()) {
+            el('pdfCustomTitleInput').value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
+          }
+        };
+        reader.onerror = function () {
+          showToast('Could not read file from storage. Please try another PDF.', 'error');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearChosenPdf() {
+        chosenPdfFile = { dataUrl: '', fileName: '', fileSize: '' };
+        el('devicePdfInput').value = '';
+        el('chosenPdfBar').classList.add('hidden');
+        el('pdfPickerDropzone').classList.remove('hidden');
+      }
+
+      function handlePublishPdfSubmit(e) {
+        e.preventDefault();
+        if (!chosenPdfFile.dataUrl) {
+          showToast('Please select a .pdf file from File Manager first.', 'error');
+          return;
+        }
+        const title = el('pdfCustomTitleInput').value.trim();
+        const targetClass = el('pdfTargetClassSelect').value;
+        const lang = el('pdfLangSelect').value;
+
+        const newId = 'pdf_' + Date.now();
+        pdfLibrary.unshift({
+          id: newId,
+          title: title,
+          targetClass: targetClass,
+          lang: lang,
+          sourceType: 'file',
+          dataUrl: chosenPdfFile.dataUrl,
+          fileName: chosenPdfFile.fileName
+        });
+
+        saveState();
+        el('pdfCustomTitleInput').value = '';
+        clearChosenPdf();
+        el('uploadPdfCard').classList.add('hidden');
+        renderPdfLibrary();
+        showToast('PDF published for ' + targetClass + '!', 'success');
+      }
+
+      function renderPdfLibrary() {
+        if (!currentUser) return;
+        const query = el('librarySearchInput').value.trim().toLowerCase();
+        const langFilter = el('libraryLangSelect').value;
+        const classFilter = el('libraryClassSelect').value;
+        const isOwner = isOwnerRole(currentUser);
+
+        const filtered = pdfLibrary.filter(function (pdf) {
+          const matchesQuery = !query || pdf.title.toLowerCase().includes(query);
+          const matchesLang = langFilter === 'ALL' || pdf.lang === langFilter;
+          let matchesClass = true;
+
+          if (isOwner) {
+            matchesClass = classFilter === 'ALL' || pdf.targetClass === classFilter;
+          } else {
+            matchesClass = pdf.targetClass === currentUser.studentClass || pdf.targetClass === 'All Classes (6th–12th)';
+          }
+          return matchesQuery && matchesLang && matchesClass;
+        });
+
+        el('libraryCountBadge').textContent = filtered.length;
+        const listEl = el('pdfLibraryList');
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<p style="text-align:center; padding:18px 8px; font-size:13px; color:var(--muted);">No Study PDFs found for your filter.</p>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (pdf) {
+          const sourceBadge = pdf.sourceType === 'file'
+            ? '<span class="tag-chip tag-chip-green">Device PDF</span>'
+            : '<span class="tag-chip tag-chip-gray">Portal PDF</span>';
+          return (
+            '<div class="pdf-item">' +
+              '<div style="min-width:0;">' +
+                '<strong style="display:block; font-size:13px; color:#0f172a; margin-bottom:4px;">' + escapeHtml(pdf.title) + '</strong>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:5px;">' +
+                  '<span class="tag-chip">' + escapeHtml(pdf.targetClass) + '</span>' +
+                  '<span class="tag-chip tag-chip-gray">' + escapeHtml(pdf.lang) + '</span>' +
+                  sourceBadge +
+                '</div>' +
+              '</div>' +
+              '<button type="button" data-action="view-pdf" data-id="' + pdf.id + '" class="btn-sm" style="background:var(--primary); color:#ffffff; flex-shrink:0;">' +
+                'Open / Download' +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openPdfViewer(pdfId) {
+        const pdf = pdfLibrary.find(function (p) { return p.id === pdfId; });
+        if (!pdf) return;
+
+        let resolvedUrl = pdf.url || '';
+        if (pdf.sourceType === 'file') {
+          resolvedUrl = pdf.dataUrl === 'SESSION_BLOB' ? (sessionPdfBlobs[pdf.id] || '') : pdf.dataUrl;
+        }
+        if (!resolvedUrl) {
+          showToast('Local session file expired. Please re-select from File Manager.', 'warning');
+          return;
+        }
+
+        el('viewerPdfTitle').textContent = pdf.title;
+        el('viewerPdfMeta').textContent = pdf.targetClass + ' • ' + pdf.lang;
+        const dlBtn = el('viewerDownloadBtn');
+        dlBtn.href = resolvedUrl;
+        dlBtn.setAttribute('download', pdf.fileName || 'Study_Portal_Notes.pdf');
+        el('viewerPdfFrame').src = resolvedUrl;
+        el('pdfViewerModal').classList.remove('hidden');
+      }
+
+      function closePdfViewer() {
+        el('pdfViewerModal').classList.add('hidden');
+        el('viewerPdfFrame').src = 'about:blank';
+      }
+
+      // ==================== 5. DEDICATED MESSAGES & INSTAGRAM-STYLE FOLLOW HUB ====================
+      function getPairKey(id1, id2) {
+        return [id1, id2].sort().join('__');
+      }
+
+      function getFollowEdge(followerId, followingId) {
+        return followEdges.find(function (e) {
+          return e.followerId === followerId && e.followingId === followingId;
+        }) || null;
+      }
+
+      function isChatUnlockedWith(otherId) {
+        if (!currentUser || !otherId) return false;
+        const outEdge = getFollowEdge(currentUser.id, otherId);
+        const inEdge = getFollowEdge(otherId, currentUser.id);
+        return (outEdge && outEdge.status === 'accepted') || (inEdge && inEdge.status === 'accepted');
+      }
+
+      function sendFollowRequest(targetId) {
+        if (!currentUser || targetId === currentUser.id) return;
+        const existing = getFollowEdge(currentUser.id, targetId);
+        if (existing) {
+          showToast(existing.status === 'accepted' ? 'Already following!' : 'Follow request already sent.', 'warning');
+          return;
+        }
+
+        // If target already follows currentUser (accepted), Follow Back auto-connects immediately!
+        const reverse = getFollowEdge(targetId, currentUser.id);
+        const autoConnect = reverse && reverse.status === 'accepted';
+
+        followEdges.push({
+          followerId: currentUser.id,
+          followingId: targetId,
+          status: autoConnect ? 'accepted' : 'pending'
+        });
+
+        saveState();
+        updateDockBadge();
+        renderUserDirectory();
+        if (activeChatPartnerId === targetId) renderChatHeaderFollowSlot(targetId);
+        showToast(autoConnect ? 'Followed back! Mutually connected.' : 'Follow request sent! Chat unlocks once accepted.', 'success');
+      }
+
+      function cancelFollowRequest(targetId) {
+        if (!currentUser) return;
+        followEdges = followEdges.filter(function (e) {
+          return !(e.followerId === currentUser.id && e.followingId === targetId && e.status === 'pending');
+        });
+        pendingIntroNotes = pendingIntroNotes.filter(function (n) {
+          return !(n.fromId === currentUser.id && n.toId === targetId);
+        });
+        saveState();
+        renderUserDirectory();
+        showToast('Follow request cancelled.', 'warning');
+      }
+
+      function sendHiddenIntroRequest(targetId) {
+        if (!currentUser) return;
+        pendingIntroNotes = pendingIntroNotes.filter(function (n) {
+          return !(n.fromId === currentUser.id && n.toId === targetId);
+        });
+        pendingIntroNotes.push({
+          fromId: currentUser.id,
+          toId: targetId,
+          text: 'Hi! I sent you a follow request on Study Portal. Please accept so we can chat.',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        saveState();
+        renderUserDirectory();
+        showToast('Intro request sent (blurred & hidden until recipient accepts).', 'success');
+      }
+
+      function acceptFollowRequest(followerId) {
+        if (!currentUser) return;
+        const edge = getFollowEdge(followerId, currentUser.id);
+        if (edge) edge.status = 'accepted';
+
+        const intro = pendingIntroNotes.find(function (n) {
+          return n.fromId === followerId && n.toId === currentUser.id;
+        });
+        if (intro) {
+          const sender = allUsers.find(function (u) { return u.id === followerId; });
+          const pair = getPairKey(followerId, currentUser.id);
+          if (!directMessages[pair]) directMessages[pair] = [];
+          directMessages[pair].push({
+            senderId: followerId,
+            senderName: sender ? sender.name : 'Student',
+            text: intro.text,
+            time: intro.time
+          });
+          pendingIntroNotes = pendingIntroNotes.filter(function (n) {
+            return !(n.fromId === followerId && n.toId === currentUser.id);
+          });
+        }
+
+        saveState();
+        updateDockBadge();
+        renderUserDirectory();
+        showToast('Follow request accepted! 1-on-1 Personal Chat unlocked.', 'success');
+      }
+
+      function declineFollowRequest(followerId) {
+        if (!currentUser) return;
+        followEdges = followEdges.filter(function (e) {
+          return !(e.followerId === followerId && e.followingId === currentUser.id && e.status === 'pending');
+        });
+        pendingIntroNotes = pendingIntroNotes.filter(function (n) {
+          return !(n.fromId === followerId && n.toId === currentUser.id);
+        });
+        saveState();
+        updateDockBadge();
+        renderUserDirectory();
+        showToast('Follow request declined. Chat remains locked.', 'warning');
+      }
+
+      function simulateIncomingFollowRequest() {
+        if (!currentUser) return;
+        const candidate = allUsers.find(function (u) {
+          if (u.id === currentUser.id) return false;
+          const inc = getFollowEdge(u.id, currentUser.id);
+          return !inc;
+        });
+
+        if (!candidate) {
+          showToast('All sample users have already sent or connected requests with you!', 'warning');
+          return;
+        }
+
+        followEdges.push({
+          followerId: candidate.id,
+          followingId: currentUser.id,
+          status: 'pending'
+        });
+        pendingIntroNotes.push({
+          fromId: candidate.id,
+          toId: currentUser.id,
+          text: 'Hello! Can you share today’s class notes with me?',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+
+        saveState();
+        updateDockBadge();
+        renderUserDirectory();
+        showToast('Simulated incoming Follow Request + Hidden Note from ' + candidate.name + '!', 'success');
+      }
+
+      function renderUserDirectory() {
+        if (!currentUser) return;
+        const q = el('userDirectorySearchInput').value.trim().toLowerCase();
+
+        const incomingCount = followEdges.filter(function (e) {
+          return e.followingId === currentUser.id && e.status === 'pending';
+        }).length;
+        el('subtabReqCount').textContent = incomingCount;
+
+        el('subtabAll').classList.toggle('active', activeMsgSubtab === 'all');
+        el('subtabRequests').classList.toggle('active', activeMsgSubtab === 'requests');
+        el('subtabConnected').classList.toggle('active', activeMsgSubtab === 'connected');
+        el('simulateRequestBanner').classList.toggle('hidden', activeMsgSubtab !== 'requests');
+
+        const list = allUsers.filter(function (u) {
+          if (u.id === currentUser.id) return false;
+          const matchesSearch = !q || u.name.toLowerCase().includes(q) || u.mobile.includes(q);
+          if (!matchesSearch) return false;
+
+          if (activeMsgSubtab === 'requests') {
+            const inc = getFollowEdge(u.id, currentUser.id);
+            return inc && inc.status === 'pending';
+          }
+          if (activeMsgSubtab === 'connected') {
+            return isChatUnlockedWith(u.id);
+          }
+          return true;
+        });
+
+        el('directoryUserCount').textContent = list.length + ' Users';
+        const container = el('userDirectoryList');
+
+        if (list.length === 0) {
+          const msg = activeMsgSubtab === 'requests'
+            ? 'No pending follow requests. Tap "+ Simulate Incoming Request" above to test!'
+            : (activeMsgSubtab === 'connected'
+              ? 'No connected chats yet. Follow someone or accept a request to unlock chat!'
+              : 'No matching users found.');
+          container.innerHTML = '<p style="text-align:center; padding:20px 10px; font-size:13px; color:var(--muted);">' + msg + '</p>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (u) {
+          const outEdge = getFollowEdge(currentUser.id, u.id);
+          const inEdge = getFollowEdge(u.id, currentUser.id);
+          const unlocked = isChatUnlockedWith(u.id);
+          const hiddenNote = pendingIntroNotes.find(function (n) { return n.fromId === u.id && n.toId === currentUser.id; });
+          const sentNote = pendingIntroNotes.find(function (n) { return n.fromId === currentUser.id && n.toId === u.id; });
+
+          const roleBadge = isOwnerRole(u)
+            ? '<span class="tag-chip tag-chip-amber">👑 Owner</span>'
+            : '<span class="tag-chip">' + escapeHtml(u.studentClass) + '</span>';
+
+          let followBtnHtml = '';
+          if (outEdge && outEdge.status === 'accepted') {
+            followBtnHtml = '<span class="tag-chip tag-chip-green" style="padding:6px 9px;">Following ✓</span>';
+          } else if (outEdge && outEdge.status === 'pending') {
+            followBtnHtml = '<button type="button" data-action="cancel-follow" data-id="' + u.id + '" class="btn-requested">Requested ✕</button>';
+          } else if (inEdge && inEdge.status === 'accepted') {
+            followBtnHtml = '<button type="button" data-action="send-follow" data-id="' + u.id + '" class="btn-follow-back">Follow Back</button>';
+          } else {
+            followBtnHtml = '<button type="button" data-action="send-follow" data-id="' + u.id + '" class="btn-follow">+ Follow</button>';
+          }
+
+          let gateHtml = '';
+          if (inEdge && inEdge.status === 'pending') {
+            const blurredHtml = hiddenNote
+              ? '<div><span style="display:block; font-size:10px; font-weight:800; color:#92400e;">🔒 Hidden Message Request (Accept to view):</span><span class="blurred-text">"' + escapeHtml(hiddenNote.text) + '"</span></div>'
+              : '<div><strong style="display:block; font-size:11px; color:#92400e;">Incoming Follow Request</strong><span style="font-size:10px; color:#78350f;">Chat is locked until you accept</span></div>';
+
+            gateHtml =
+              '<div class="locked-msg-preview">' +
+                '<div style="min-width:0;">' + blurredHtml + '</div>' +
+                '<div style="display:flex; gap:5px; flex-shrink:0;">' +
+                  '<button type="button" data-action="accept-follow" data-id="' + u.id + '" class="btn-sm" style="background:var(--success); color:#ffffff;">Accept</button>' +
+                  '<button type="button" data-action="decline-follow" data-id="' + u.id + '" class="btn-sm" style="background:var(--danger-soft); color:var(--danger);">Decline</button>' +
+                '</div>' +
+              '</div>';
+          } else if (unlocked) {
+            gateHtml =
+              '<div style="margin-top:9px; padding-top:9px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">' +
+                '<span style="font-size:11px; font-weight:700; color:var(--success);">🔓 Chat Unlocked</span>' +
+                '<button type="button" data-action="open-chat" data-id="' + u.id + '" class="btn-sm" style="background:var(--primary); color:#ffffff;">💬 Open Personal Chat →</button>' +
+              '</div>';
+          } else if (outEdge && outEdge.status === 'pending') {
+            const noteBtn = sentNote
+              ? '<span style="font-size:10px; font-weight:700; color:var(--muted);">🔒 Hidden intro note sent</span>'
+              : '<button type="button" data-action="send-intro-note" data-id="' + u.id + '" class="btn-sm" style="background:var(--primary-soft); color:var(--primary);">Send Hidden Note</button>';
+
+            gateHtml =
+              '<div style="margin-top:9px; padding-top:9px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+                '<span style="font-size:11px; font-weight:700; color:var(--warning);">🔒 Chat Locked — Waiting for Accept</span>' +
+                noteBtn +
+              '</div>';
+          } else {
+            gateHtml =
+              '<div style="margin-top:9px; padding-top:9px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">' +
+                '<span style="font-size:11px; color:var(--muted);">🔒 Chat Locked — Follow & Accept Required</span>' +
+                '<span class="tag-chip tag-chip-gray">Locked</span>' +
+              '</div>';
+          }
+
+          return (
+            '<div class="directory-row">' +
+              '<div class="directory-row-top">' +
+                '<div style="display:flex; align-items:center; gap:10px; min-width:0;">' +
+                  '<div class="avatar-circle">' + getInitials(u.name) + '</div>' +
+                  '<div style="min-width:0;">' +
+                    '<strong style="display:block; font-size:14px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(u.name) + '</strong>' +
+                    '<div style="display:flex; align-items:center; gap:5px; margin-top:2px;">' +
+                      roleBadge +
+                      '<span style="font-size:11px; color:var(--muted); font-weight:600;">' + escapeHtml(u.mobile) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="flex-shrink:0;">' + followBtnHtml + '</div>' +
+              '</div>' +
+              gateHtml +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderChatHeaderFollowSlot(partnerId) {
+        const slot = el('chatHeaderFollowSlot');
+        if (!slot || !currentUser) return;
+        const outEdge = getFollowEdge(currentUser.id, partnerId);
+        if (outEdge && outEdge.status === 'accepted') {
+          slot.innerHTML = '<span class="tag-chip tag-chip-green">Connected ✓</span>';
+        } else if (outEdge && outEdge.status === 'pending') {
+          slot.innerHTML = '<span class="tag-chip tag-chip-gray">Requested</span>';
+        } else {
+          slot.innerHTML = '<button type="button" data-action="send-follow" data-id="' + partnerId + '" class="btn-follow-back">Follow Back</button>';
+        }
+      }
+
+      function openPersonalChat(partnerId) {
+        const partner = allUsers.find(function (u) { return u.id === partnerId; });
+        if (!partner || !currentUser) return;
+
+        if (!isChatUnlockedWith(partner.id)) {
+          showToast('Chat Locked — Follow & Accept Required first!', 'error');
+          return;
+        }
+
+        activeChatPartnerId = partner.id;
+        el('msgDirectoryPanel').classList.add('hidden');
+        el('personalChatPanel').classList.remove('hidden');
+
+        el('chatPartnerAvatar').textContent = getInitials(partner.name);
+        el('chatPartnerName').textContent = partner.name;
+        el('chatPartnerSub').textContent = (isOwnerRole(partner) ? 'Owner' : partner.studentClass) + ' • ' + partner.mobile;
+        renderChatHeaderFollowSlot(partner.id);
+        renderChatHistory();
+      }
+
+      function renderChatHistory() {
+        if (!currentUser || !activeChatPartnerId) return;
+        const partner = allUsers.find(function (u) { return u.id === activeChatPartnerId; });
+        const pair = getPairKey(currentUser.id, activeChatPartnerId);
+
+        if (!directMessages[pair]) {
+          directMessages[pair] = [
+            {
+              senderId: activeChatPartnerId,
+              senderName: partner ? partner.name : 'Student',
+              text: 'Follow request accepted! You can now chat 1-on-1 here.',
+              time: 'Just now'
+            }
+          ];
+        }
+
+        const box = el('personalChatHistory');
+        box.innerHTML = directMessages[pair].map(function (m) {
+          const isMe = m.senderId === currentUser.id;
+          return (
+            '<div class="bubble ' + (isMe ? 'bubble-me' : 'bubble-other') + '">' +
+              '<span>' + escapeHtml(m.text) + '</span>' +
+              '<span class="bubble-meta">' + escapeHtml(m.senderName) + ' • ' + escapeHtml(m.time) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function handleSendPersonalMessage(e) {
+        e.preventDefault();
+        if (!currentUser || !activeChatPartnerId) return;
+        const input = el('personalChatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const pair = getPairKey(currentUser.id, activeChatPartnerId);
+        if (!directMessages[pair]) directMessages[pair] = [];
+        directMessages[pair].push({
+          senderId: currentUser.id,
+          senderName: currentUser.name,
+          text: text,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+
+        saveState();
+        input.value = '';
+        renderChatHistory();
+      }
+
+      // ==================== 6. INTERACTIVE LIVE QUIZ ENGINE ====================
+      function initQuizEngine() {
+        if (!currentUser) return;
+        const filtered = quizBank.filter(function (q) {
+          if (isOwnerRole(currentUser)) return true;
+          return q.targetClass === currentUser.studentClass || q.targetClass === 'All Classes (6th–12th)';
+        });
+
+        activeQuizList = filtered.length > 0 ? filtered : quizBank;
+        quizIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        quizAttemptLog = [];
+
+        el('quizPlayArea').classList.remove('hidden');
+        el('quizSummaryArea').classList.add('hidden');
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const q = activeQuizList[quizIndex];
+        quizAnswered = false;
+
+        el('quizProgressChip').textContent = 'Q ' + (quizIndex + 1) + ' / ' + activeQuizList.length;
+        el('quizLiveScore').textContent = quizScore;
+        el('quizQuestionClassTag').textContent = q.targetClass;
+        el('quizQuestionText').textContent = q.question;
+        el('btnNextQuizQuestion').classList.add('hidden');
+
+        const letters = ['A', 'B', 'C', 'D'];
+        el('quizOptionsContainer').innerHTML = q.options.map(function (opt, idx) {
+          return (
+            '<button type="button" data-action="pick-quiz-opt" data-id="' + idx + '" class="quiz-option-btn">' +
+              '<span class="tag-chip">' + letters[idx] + '</span>' +
+              '<span>' + escapeHtml(opt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function handleQuizOptionPicked(idx) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        const q = activeQuizList[quizIndex];
+        const correct = idx === q.correctIndex;
+        if (correct) {
+          quizScore += 1;
+          el('quizLiveScore').textContent = quizScore;
+        }
+
+        quizAttemptLog.push({
+          question: q.question,
+          picked: q.options[idx],
+          correctAns: q.options[q.correctIndex],
+          isCorrect: correct
+        });
+
+        const btns = el('quizOptionsContainer').querySelectorAll('.quiz-option-btn');
+        btns.forEach(function (btn, i) {
+          if (i === q.correctIndex) btn.classList.add('correct');
+          else if (i === idx && !correct) btn.classList.add('wrong');
+        });
+
+        const nextBtn = el('btnNextQuizQuestion');
+        nextBtn.textContent = (quizIndex + 1 < activeQuizList.length) ? 'Next Question →' : 'See Final Score & Review 🏆';
+        nextBtn.classList.remove('hidden');
+      }
+
+      function advanceQuiz() {
+        if (quizIndex + 1 < activeQuizList.length) {
+          quizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          el('quizPlayArea').classList.add('hidden');
+          el('quizSummaryArea').classList.remove('hidden');
+          const total = activeQuizList.length;
+          const pct = Math.round((quizScore / total) * 100);
+          el('quizFinalScoreText').textContent = 'You scored ' + quizScore + ' out of ' + total + ' (' + pct + '%)!';
+          el('quizLeaderboardFeedback').textContent = pct >= 80
+            ? '🌟 Top Rank! You are leading the Class Leaderboard!'
+            : (pct >= 50 ? '👍 Good effort! Review your answers below to score 100%.' : '📚 Keep practicing! Review the correct answers below.');
+
+          el('quizReviewList').innerHTML = quizAttemptLog.map(function (item, idx) {
+            const statusTag = item.isCorrect
+              ? '<span class="tag-chip tag-chip-green">Correct ✓</span>'
+              : '<span class="tag-chip" style="background:var(--danger-soft); color:var(--danger);">Incorrect ✕</span>';
+            return (
+              '<div class="card" style="padding:12px; margin-bottom:8px;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">' +
+                  '<strong style="font-size:12px; color:#1e1b4b;">Question ' + (idx + 1) + '</strong>' +
+                  statusTag +
+                '</div>' +
+                '<p style="margin:0 0 6px; font-size:13px; font-weight:700;">' + escapeHtml(item.question) + '</p>' +
+                '<span style="display:block; font-size:11px; color:var(--muted);">Your Answer: <strong>' + escapeHtml(item.picked) + '</strong></span>' +
+                '<span style="display:block; font-size:11px; color:var(--success);">Correct Answer: <strong>' + escapeHtml(item.correctAns) + '</strong></span>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      function handleAddQuizSubmit(e) {
+        e.preventDefault();
+        const cls = el('newQuizClass').value;
+        const qText = el('newQuizQuestion').value.trim();
+        const oA = el('newQuizOptA').value.trim();
+        const oB = el('newQuizOptB').value.trim();
+        const oC = el('newQuizOptC').value.trim();
+        const oD = el('newQuizOptD').value.trim();
+        const corr = Number(el('newQuizCorrect').value);
+
+        quizBank.unshift({
+          id: 'q_' + Date.now(),
+          targetClass: cls,
+          question: qText,
+          options: [oA, oB, oC, oD],
+          correctIndex: corr
+        });
+
+        saveState();
+        el('formAddQuiz').reset();
+        el('ownerAddQuizCard').classList.add('hidden');
+        initQuizEngine();
+        showToast('New Quiz Question added for ' + cls + '!', 'success');
+      }
+
+      // ==================== 7. NAVIGATION, BADGES & EVENT DELEGATION ====================
+      function updateDockBadge() {
+        if (!currentUser) return;
+        let count = followEdges.filter(function (e) {
+          return e.followingId === currentUser.id && e.status === 'pending';
+        }).length;
+        if (currentUser.role === 'primary_owner') {
+          count += coOwnerRequests.length;
+        }
+        const badge = el('dockMsgBadge');
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function switchBottomTab(tab) {
+        el('viewLibrary').classList.toggle('hidden', tab !== 'library');
+        el('viewMessages').classList.toggle('hidden', tab !== 'messages');
+        el('viewQuiz').classList.toggle('hidden', tab !== 'quiz');
+
+        el('dockBtnLibrary').classList.toggle('active', tab === 'library');
+        el('dockBtnQuiz').classList.toggle('active', tab === 'quiz');
+        el('dockMsgText').style.color = tab === 'messages' ? '#4338ca' : '#1e1b4b';
+
+        if (tab === 'messages') {
+          activeChatPartnerId = null;
+          el('personalChatPanel').classList.add('hidden');
+          el('msgDirectoryPanel').classList.remove('hidden');
+          renderUserDirectory();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Single Delegated Click Handler (Zero inline onclick strings)
+      document.addEventListener('click', function (e) {
+        try {
+          const target = e.target.closest('[data-action]');
+          if (!target) return;
+          const action = target.getAttribute('data-action');
+          const id = target.getAttribute('data-id');
+
+          switch (action) {
+            case 'switch-auth-role':
+              switchAuthRole(id);
+              break;
+            case 'switch-stu-mode':
+              switchStudentMode(id);
+              break;
+            case 'quick-demo-student':
+              handleQuickDemoStudent();
+              break;
+            case 'quick-primary-owner':
+              handleQuickPrimaryOwner();
+              break;
+            case 'open-profile':
+              openProfileModal();
+              break;
+            case 'close-profile':
+              closeProfileModal();
+              break;
+            case 'unlock-logout':
+              el('btnUnlockLogoutStep1').classList.add('hidden');
+              el('logoutSecurityStep2').classList.remove('hidden');
+              break;
+            case 'cancel-logout':
+              el('logoutSecurityStep2').classList.add('hidden');
+              el('btnUnlockLogoutStep1').classList.remove('hidden');
+              el('logoutConfirmInput').value = '';
+              break;
+            case 'confirm-logout':
+              confirmHardLogout();
+              break;
+            case 'reset-demo-data':
+              resetAllDemoData();
+              break;
+            case 'accept-co-owner':
+              acceptCoOwner(id);
+              break;
+            case 'reject-co-owner':
+              rejectCoOwner(id);
+              break;
+            case 'toggle-upload-pdf':
+              el('uploadPdfCard').classList.toggle('hidden');
+              break;
+            case 'clear-chosen-pdf':
+              clearChosenPdf();
+              break;
+            case 'view-pdf':
+              openPdfViewer(id);
+              break;
+            case 'close-pdf-viewer':
+              closePdfViewer();
+              break;
+            case 'go-tab':
+              switchBottomTab(id);
+              break;
+            case 'msg-subtab':
+              activeMsgSubtab = id;
+              renderUserDirectory();
+              break;
+            case 'simulate-incoming-req':
+              simulateIncomingFollowRequest();
+              break;
+            case 'send-follow':
+              sendFollowRequest(id);
+              break;
+            case 'cancel-follow':
+              cancelFollowRequest(id);
+              break;
+            case 'send-intro-note':
+              sendHiddenIntroRequest(id);
+              break;
+            case 'accept-follow':
+              acceptFollowRequest(id);
+              break;
+            case 'decline-follow':
+              declineFollowRequest(id);
+              break;
+            case 'open-chat':
+              openPersonalChat(id);
+              break;
+            case 'back-to-directory':
+              activeChatPartnerId = null;
+              el('personalChatPanel').classList.add('hidden');
+              el('msgDirectoryPanel').classList.remove('hidden');
+              renderUserDirectory();
+              break;
+            case 'toggle-add-quiz':
+              el('ownerAddQuizCard').classList.toggle('hidden');
+              break;
+            case 'pick-quiz-opt':
+              handleQuizOptionPicked(Number(id));
+              break;
+            case 'next-quiz':
+              advanceQuiz();
+              break;
+            case 'restart-quiz':
+              initQuizEngine();
+              break;
+          }
+        } catch (err) {
+          showToast('Action error: ' + err.message, 'error');
+        }
+      });
+
+      // Form Submit & Input Listeners
+      el('formStudentSignup').addEventListener('submit', handleStudentSignupSubmit);
+      el('formStudentLogin').addEventListener('submit', handleStudentLoginSubmit);
+      el('formOwnerClaim').addEventListener('submit', handleOwnerClaimSubmit);
+      el('formOwnerLocked').addEventListener('submit', handleOwnerLockedSubmit);
+      el('devicePdfInput').addEventListener('change', handlePdfFileSelected);
+      el('formUploadPdf').addEventListener('submit', handlePublishPdfSubmit);
+      el('librarySearchInput').addEventListener('input', renderPdfLibrary);
+      el('libraryLangSelect').addEventListener('change', renderPdfLibrary);
+      el('libraryClassSelect').addEventListener('change', renderPdfLibrary);
+      el('userDirectorySearchInput').addEventListener('input', renderUserDirectory);
+      el('formSendPersonalChat').addEventListener('submit', handleSendPersonalMessage);
+      el('formAddQuiz').addEventListener('submit', handleAddQuizSubmit);
+
+      // Boot App
+      refreshAuthUI();
+      const savedSession = JSON.parse(getStore(KEYS.SESSION) || 'null');
+      if (savedSession) {
+        if (primaryOwner && savedSession.mobile === primaryOwner.mobile) {
+          enterPortal(primaryOwner, false);
+        } else {
+          const synced = allUsers.find(function (u) { return u.mobile === savedSession.mobile; }) || savedSession;
+          enterPortal(synced, false);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
